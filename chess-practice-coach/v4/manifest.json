@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Practice Coach",
+  "version": "4.7",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "Chess Coach: hide the panel completely / bring it back"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/play/computer*",
+        "https://www.chess.com/analysis*",
+        "https://www.chess.com/game/review*",
+        "https://www.chess.com/practice*",
+        "https://*.vercel.app/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.chess.com/play/computer*",
+        "https://www.chess.com/analysis*",
+        "https://www.chess.com/game/review*",
+        "https://www.chess.com/practice*",
+        "https://*.vercel.app/*"
+      ],
+      "js": [
+        "engine/builtin.js",
+        "engine/position.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
